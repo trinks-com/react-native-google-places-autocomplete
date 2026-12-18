@@ -1,0 +1,14 @@
+name: "[Infra] Backup do repositório no S3"
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  backup:
+    uses: trinks-com/.github/.github/workflows/backup-s3.yml@backup-s3/v1
+    secrets: inherit
